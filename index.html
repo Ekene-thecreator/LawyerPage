@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Beyond Bars Initiative | Enugu Reform Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Custom Animations & Hover Effects */
+        .news-card { transition: all 0.3s ease; }
+        .news-card:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+
+        .member-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .member-card:hover { transform: translateY(-12px); }
+
+        /* Modal Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            align-items: center; justify-content: center;
+        }
+        
+        /* Animated Progress Bar */
+        .progress-bar { width: 0%; transition: width 1.5s ease-in-out; }
+
+        .partnership-badge { background: linear-gradient(135deg, #b91c1c 0%, #450a0a 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="sticky top-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-red-700 p-2 rounded-lg">
+                    <i class="fas fa-balance-scale text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight uppercase">Hope <span class="text-red-700">Beyond Bars</span></span>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8 font-medium text-sm uppercase tracking-wider">
+                <a href="#news" class="hover:text-red-700 transition">News</a>
+                <a href="#members" class="hover:text-red-700 transition">Members</a>
+                <a href="#strategy" class="hover:text-red-700 transition">2026 Strategy</a>
+                <button onclick="openModal('donate')" class="bg-slate-900 text-white px-6 py-2.5 rounded-full hover:bg-red-700 transition shadow-lg">Partner With Us</button>
+            </div>
+            <button class="lg:hidden text-2xl" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t p-6 space-y-4 lg:hidden">
+            <a href="#news" onclick="toggleMenu()" class="font-bold">News</a>
+            <a href="#members" onclick="toggleMenu()" class="font-bold">Members</a>
+            <button onclick="openModal('donate'); toggleMenu()" class="bg-red-700 text-white py-3 rounded-xl font-bold">Partner With Us</button>
+        </div>
+    </nav>
+
+    <header class="relative h-[70vh] flex items-center overflow-hidden bg-slate-900 text-white">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920" class="absolute inset-0 w-full h-full object-cover opacity-30" alt="Enugu Justice">
+        <div class="relative max-w-7xl mx-auto px-6 z-10">
+            <div class="max-w-3xl">
+                <div class="inline-block bg-red-700 px-4 py-1 text-xs font-bold uppercase tracking-widest mb-6 rounded">Project: Justice Beyond Bars</div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">Restoring Hope to the Awaiting Trial.</h1>
+                <p class="text-xl text-slate-300 mb-8 leading-relaxed">A strategic initiative by the 1997 UNEC Law Alumni to address the 80% congestion rate at Enugu Maximum Security Custodial Centre.</p>
+                <div class="flex gap-4">
+                    <a href="#news" class="bg-white text-slate-900 px-8 py-4 rounded-xl font-bold hover:bg-slate-100 transition shadow-lg">Latest News</a>
+                    <button onclick="openModal('donate')" class="bg-red-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-red-800 transition shadow-lg">Bail Support Fund</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="news" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">News & Media</h2>
+                    <p class="text-slate-500">Updates on our legal battles and strategic partnerships.</p>
+                </div>
+                <div class="text-red-700 font-bold uppercase tracking-widest text-sm">March 2026 Updates</div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 news-card bg-slate-900 rounded-[2rem] overflow-hidden flex flex-col md:flex-row text-white shadow-2xl">
+                    <div class="md:w-1/2 relative min-h-[300px]">
+                        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800" class="absolute inset-0 w-full h-full object-cover opacity-60" alt="Law Chambers">
+                        <div class="absolute top-6 left-6 partnership-badge px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest">Special Announcement</div>
+                    </div>
+                    <div class="md:w-1/2 p-10 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold mb-4 leading-tight">Prof. Vitus Ozoke Partners with HBBI through ODUENYI CHAMBERS</h3>
+                        <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                            A major milestone for Enugu justice reform. Renowned scholar Prof. Vitus Ozoke has opened <strong>ODUENYI CHAMBERS</strong>, a pro bono firm dedicated to defending indigent citizens against systemic oppression.
+                        </p>
+                        <div class="flex items-center gap-4 text-xs font-bold text-red-500 uppercase tracking-widest">
+                            <span><i class="fas fa-landmark mr-2"></i> Independence Layout, Enugu</span>
+                            <span><i class="fas fa-calendar-alt mr-2"></i> March 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-card bg-slate-50 p-8 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-red-700 text-xs font-bold uppercase mb-4 tracking-widest">Action Report</div>
+                        <h3 class="text-2xl font-bold mb-4">65 "Ghost" Inmates Located</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Our investigative team has mapped 65 individuals in Enugu custody who have not seen a courtroom in over 3 years.</p>
+                    </div>
+                    <a href="#strategy" class="text-slate-900 font-bold text-sm underline decoration-red-700 decoration-2 underline-offset-4">Read Project Strategy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="members" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Our Legal Guardians</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">The 1997 UNEC Law Alumni (Bronze Lion Foundation) driving the initiative forward.</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+            <div class="member-card bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                <div class="w-20 h-20 bg-slate-900 rounded-2xl flex items-center justify-center text-white text-3xl mb-6 mx-auto"><i class="fas fa-user-tie"></i></div>
+                <h4 class="text-xl font-bold mb-2">Barr. Cyprian U. Ugwu</h4>
+                <p class="text-red-700 text-xs font-bold uppercase mb-4">Lead Strategist</p>
+                <p class="text-slate-500 text-sm italic">Coordinating legal interventions and NCOS logistics for the Enugu Pilot.</p>
+            </div>
+            <div class="member-card bg-white p-8 rounded-3xl border-2 border-red-700 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-700 text-white px-4 py-1 text-[10px] font-bold uppercase">New Partner</div>
+                <div class="w-20 h-20 bg-red-700 rounded-2xl flex items-center justify-center text-white text-3xl mb-6 mx-auto"><i class="fas fa-scale-balanced"></i></div>
+                <h4 class="text-xl font-bold mb-2">Prof. Vitus Ozoke</h4>
+                <p class="text-red-700 text-xs font-bold uppercase mb-4">Oduenyi Chambers</p>
+                <p class="text-slate-500 text-sm italic">Providing pro bono defense against institutional power imbalances.</p>
+            </div>
+            <div class="member-card bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                <div class="w-20 h-20 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 text-3xl mb-6 mx-auto"><i class="fas fa-users"></i></div>
+                <h4 class="text-xl font-bold mb-2">UNEC '97 Alumni</h4>
+                <p class="text-slate-400 text-xs font-bold uppercase mb-4">Bronze Lion Foundation</p>
+                <p class="text-slate-500 text-sm italic">The collective strength of 200+ legal professionals supporting reform.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-8 leading-tight">2026 Strategy</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="bg-red-700/20 text-red-500 p-3 rounded-lg h-fit"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-1">Bail Assistance Fund</h4>
+                            <p class="text-slate-400">Targeting 50 indigent inmates for financial bail perfection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 p-10 rounded-3xl text-center shadow-2xl border border-slate-700">
+                <h4 class="text-2xl font-bold mb-4 uppercase tracking-widest text-slate-400">Decongestion Target</h4>
+                <div class="text-6xl font-bold text-red-600 mb-6">-20%</div>
+                <div class="w-full bg-slate-700 rounded-full h-4 mb-8">
+                    <div id="progress" class="progress-bar bg-red-600 h-4 rounded-full"></div>
+                </div>
+                <button onclick="openModal('donate')" class="w-full bg-red-700 py-4 rounded-xl font-bold shadow-xl hover:bg-red-800 transition">Donate to Bail Fund</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div>
+                <span class="text-2xl font-bold">HOPE <span class="text-red-700">BEYOND BARS</span></span>
+                <p class="mt-4 text-slate-500">Driving systemic change in the Nigerian criminal justice system through alumni-led advocacy.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-slate-400">Office Location</h5>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    No.2 Police Quarters Close,<br>
+                    Opposite Cathedral Church of the Good Shepherd,<br>
+                    Independence Layout, Enugu.
+                </p>
+                <p class="text-red-700 font-bold mt-2">+234 816 682 8232</p>
+            </div>
+            <div class="text-center md:text-left">
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-slate-400">Copyright</h5>
+                <p class="text-[10px] text-slate-400 uppercase tracking-widest">&copy; 2026 Bronze Lion Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="donate" class="modal">
+        <div class="bg-white rounded-[2rem] p-10 max-w-lg w-full m-4 relative shadow-2xl text-center">
+            <button onclick="closeModal('donate')" class="absolute top-6 right-6 text-slate-300 hover:text-slate-900"><i class="fas fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-bold mb-4">Partner With Us</h3>
+            <p class="text-slate-500 mb-8">Support the Bail Fund or volunteer legal services via Oduenyi Chambers.</p>
+            <button onclick="showToast('Thank you! We will contact you regarding the Bail Fund.')" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold mb-4">Contribute to Bail Fund</button>
+            <button onclick="showToast('Request sent to our legal volunteer coordinator.')" class="w-full border-2 border-slate-100 py-4 rounded-xl font-bold">Volunteer Legal Services</button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-8 py-4 rounded-full shadow-2xl z-[2000] hidden">
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); document.getElementById('mobile-menu').classList.toggle('flex'); }
+        function showToast(msg) {
+            closeModal('donate');
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) document.getElementById('progress').style.width = '20%'; });
+        }, { threshold: 0.5 });
+        observer.observe(document.getElementById('strategy'));
+
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) event.target.style.display = "none"; }
+    </script>
+</body>
+</html>
